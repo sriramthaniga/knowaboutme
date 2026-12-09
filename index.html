@@ -1,814 +1,946 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>Sriram Thanigachalam · IT Infrastructure & Power Platform Engineer</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sriram Thanigachalam — IT infrastructure, service delivery, digital transformation, SharePoint, Power Apps, and enterprise automation portfolio.">
+  <meta name="theme-color" content="#241b58">
+  <title>Sriram Thanigachalam | IT Infrastructure, Service Delivery & Digital Transformation</title>
+  <style>
+    :root {
+      --ink: #192038;
+      --muted: #5d657d;
+      --surface: #ffffff;
+      --surface-soft: #f7f7fc;
+      --line: #e4e5f0;
+      --purple: #6255d9;
+      --purple-dark: #32267f;
+      --violet: #8e5de7;
+      --cyan: #42c7d5;
+      --gold: #f5c96a;
+      --shadow: 0 24px 70px rgba(27, 21, 70, .22);
+      --radius: 22px;
+    }
 
-        body {
-            background: linear-gradient(145deg, #f3f0fc 0%, #e9e4f5 100%);
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Poppins', system-ui, sans-serif;
-            line-height: 1.5;
-            color: #1a102b;
-            padding: 40px 24px;
-        }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(123, 104, 238, .15), transparent 28rem),
+        radial-gradient(circle at 88% 70%, rgba(66, 199, 213, .12), transparent 25rem),
+        #eef0f6;
+      font-family: "Segoe UI", Inter, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+    }
 
-        /* modern card container */
-        .resume-container {
-            max-width: 1080px;
-            margin: 0 auto;
-            background-color: #ffffff;
-            border-radius: 2rem;
-            box-shadow: 0 25px 45px -12px rgba(76, 35, 128, 0.25), 0 4px 12px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            transition: all 0.2s ease;
-        }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; }
+    :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
 
-        /* purple & white header section */
-        .purple-header {
-            background: linear-gradient(105deg, #6c2bd9 0%, #8b4ef2 50%, #a06cf5 100%);
-            padding: 2rem 2.5rem 1.8rem 2.5rem;
-            color: white;
-            position: relative;
-        }
+    .page-shell {
+      max-width: 1180px;
+      margin: 28px auto;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,.78);
+      border-radius: 28px;
+      box-shadow: 0 20px 60px rgba(28, 31, 71, .14);
+      transition: filter .22s ease, transform .22s ease;
+    }
 
-        .purple-header h1 {
-            font-size: 2.7rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            margin-bottom: 0.25rem;
-            line-height: 1.2;
-            background: linear-gradient(to right, #ffffff, #f0e6ff);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
-        }
+    .page-shell.is-blurred {
+      filter: blur(8px) saturate(.72);
+      transform: scale(.992);
+      pointer-events: none;
+      user-select: none;
+    }
 
-        .header-badge {
-            font-size: 0.95rem;
-            font-weight: 500;
-            opacity: 0.92;
-            border-left: 3px solid #e2c7ff;
-            padding-left: 14px;
-            margin-top: 8px;
-            letter-spacing: -0.2px;
-        }
+    .hero {
+      position: relative;
+      isolation: isolate;
+      min-height: 430px;
+      padding: 64px clamp(24px, 6vw, 74px) 48px;
+      color: #fff;
+      background:
+        linear-gradient(125deg, rgba(31, 23, 87, .96), rgba(87, 61, 181, .92) 58%, rgba(33, 164, 183, .86)),
+        #30257b;
+    }
 
-        /* contact strip - white with subtle purple accents */
-        .contact-modern {
-            background: #fefbff;
-            padding: 0.9rem 2.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            gap: 1.6rem;
-            border-bottom: 1px solid #ede7f6;
-            font-size: 0.9rem;
-            color: #3c2a5e;
-            align-items: center;
-            backdrop-filter: blur(2px);
-        }
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(2px);
+      opacity: .38;
+    }
 
-        .contact-modern a {
-            color: #6c2bd9;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.2s;
-        }
+    .hero::before {
+      width: 380px;
+      height: 380px;
+      top: -190px;
+      right: -70px;
+      background: linear-gradient(135deg, #fff, #43cfda);
+    }
 
-        .contact-modern a:hover {
-            color: #451b8c;
-            text-decoration: underline;
-        }
+    .hero::after {
+      width: 270px;
+      height: 270px;
+      left: -120px;
+      bottom: -160px;
+      background: #a98cff;
+    }
 
-        .contact-chip {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #f6f1ff;
-            padding: 4px 12px;
-            border-radius: 40px;
-            font-size: 0.85rem;
-        }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 38px;
+      align-items: center;
+    }
 
-        /* section styles */
-        .section {
-            padding: 1.8rem 2.5rem;
-            border-bottom: 1px solid #efebf5;
-        }
+    .eyebrow {
+      margin: 0 0 8px;
+      color: #d8d4ff;
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
 
-        .section:last-of-type {
-            border-bottom: none;
-        }
+    h1 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(2.5rem, 7vw, 4.9rem);
+      line-height: .98;
+      letter-spacing: -.045em;
+    }
 
-        .section-title {
-            font-size: 1.45rem;
-            font-weight: 700;
-            color: #341c5c;
-            margin-bottom: 1.25rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            letter-spacing: -0.3px;
-        }
+    .hero-lead {
+      max-width: 720px;
+      margin: 20px 0 0;
+      color: #ecebff;
+      font-size: clamp(1rem, 2vw, 1.22rem);
+    }
 
-        .section-title span {
-            background: #f1eaff;
-            padding: 5px 12px;
-            border-radius: 100px;
-            font-size: 1rem;
-        }
+    .avatar {
+      display: block;
+      width: clamp(124px, 17vw, 180px);
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 34px;
+      background: linear-gradient(145deg, rgba(255,255,255,.26), rgba(255,255,255,.06));
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.42), 0 20px 40px rgba(20, 13, 72, .25);
+      object-fit: cover;
+      object-position: 50% 18%;
+    }
 
-        .summary-text {
-            font-size: 0.98rem;
-            line-height: 1.6;
-            color: #2c2340;
-            background: #fefaff;
-            padding: 1rem 1.2rem;
-            border-radius: 24px;
-            border: 1px solid #f0e9ff;
-        }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+      margin-top: 25px;
+    }
 
-        /* expertise grid 3 columns (clean purple cards) */
-        .expertise-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.5rem;
-            margin-top: 0.25rem;
-        }
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 11px 16px;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 12px;
+      color: #2c265f;
+      background: #fff;
+      box-shadow: 0 10px 24px rgba(20, 13, 72, .24);
+      text-decoration: none;
+      font-weight: 800;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
 
-        .expertise-card {
-            background: #ffffff;
-            border-radius: 1.5rem;
-            padding: 1.2rem 1.4rem;
-            border: 1px solid #ede4ff;
-            box-shadow: 0 4px 12px rgba(108, 43, 217, 0.04);
-            transition: all 0.25s;
-        }
+    .resume-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(20, 13, 72, .3);
+    }
 
-        .expertise-card:hover {
-            border-color: #cdb5ff;
-            box-shadow: 0 8px 18px rgba(108, 43, 217, 0.08);
-        }
+    .role-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      margin-top: 32px;
+    }
 
-        .expertise-card h3 {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: #5a2dca;
-            margin-bottom: 1rem;
-            border-left: 3px solid #a87cfa;
-            padding-left: 12px;
-        }
+    .role-chip {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.26);
+      border-radius: 999px;
+      color: #fff;
+      background: rgba(255,255,255,.10);
+      font-size: .83rem;
+      font-weight: 700;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
+      backdrop-filter: blur(8px);
+    }
 
-        .expertise-card ul {
-            list-style: none;
-            margin-left: 0;
-        }
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 24px;
+      padding: 17px clamp(18px, 4vw, 42px);
+      border-bottom: 1px solid var(--line);
+      background: #fafaff;
+      color: #464d68;
+      font-size: .92rem;
+    }
 
-        .expertise-card li {
-            margin: 0.6rem 0;
-            font-size: 0.9rem;
-            padding-left: 1.4rem;
-            position: relative;
-            color: #2a2140;
-        }
+    .contact-strip a { text-decoration: none; }
+    .contact-strip a:hover { color: var(--purple); }
 
-        .expertise-card li::before {
-            content: "✦";
-            position: absolute;
-            left: 0;
-            color: #8a5cf0;
-            font-weight: 500;
-            font-size: 0.85rem;
-        }
+    .quick-select {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      display: flex;
+      gap: 9px;
+      padding: 13px 18px;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,.92);
+      box-shadow: 0 10px 25px rgba(33, 33, 70, .06);
+      backdrop-filter: blur(16px);
+      scrollbar-width: thin;
+    }
 
-        /* job experience blocks */
-        .job {
-            margin-bottom: 2rem;
-        }
+    .quick-select button,
+    .open-detail {
+      border: 0;
+      cursor: pointer;
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
+    }
 
-        .job-header {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: baseline;
-            margin-bottom: 0.2rem;
-        }
+    .quick-select button {
+      flex: 0 0 auto;
+      padding: 9px 14px;
+      border: 1px solid #dfdef0;
+      border-radius: 999px;
+      color: #3f3974;
+      background: #f7f6ff;
+      font-size: .88rem;
+      font-weight: 760;
+    }
 
-        .job-title {
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: #281c44;
-        }
+    .quick-select button:hover,
+    .quick-select button[aria-current="page"] {
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple), var(--violet));
+      box-shadow: 0 8px 18px rgba(98, 85, 217, .25);
+      transform: translateY(-1px);
+    }
 
-        .company {
-            font-weight: 600;
-            color: #6c2bd9;
-        }
+    main { padding: 48px clamp(20px, 5vw, 62px) 58px; }
 
-        .job-date {
-            font-size: 0.78rem;
-            font-weight: 500;
-            background: #f0eafc;
-            padding: 0.2rem 0.8rem;
-            border-radius: 40px;
-            color: #4d2f8b;
-        }
+    .section-intro {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      align-items: end;
+      margin-bottom: 26px;
+    }
 
-        .job-location {
-            font-size: 0.82rem;
-            color: #6b5a8a;
-            margin-bottom: 0.6rem;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
+    .section-intro h2 {
+      margin: 0;
+      color: var(--purple-dark);
+      font-size: clamp(1.65rem, 4vw, 2.5rem);
+      letter-spacing: -.03em;
+    }
 
-        .responsibilities {
-            margin-top: 0.3rem;
-            padding-left: 0rem;
-        }
+    .section-intro p {
+      max-width: 590px;
+      margin: 0;
+      color: var(--muted);
+    }
 
-        .responsibilities li {
-            margin: 0.45rem 0;
-            font-size: 0.91rem;
-            line-height: 1.45;
-        }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
 
-        .sub-project {
-            margin-top: 1rem;
-            padding-left: 1rem;
-            border-left: 2px solid #e2d4ff;
-        }
+    .preview-card {
+      position: relative;
+      min-height: 235px;
+      padding: 25px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, #fff, #f8f8fd);
+      box-shadow: 0 12px 28px rgba(36, 35, 74, .06);
+    }
 
-        .sub-project strong {
-            color: #5a2dca;
-            font-weight: 600;
-        }
+    .preview-card::after {
+      content: attr(data-number);
+      position: absolute;
+      right: 16px;
+      bottom: -26px;
+      color: rgba(98,85,217,.07);
+      font-size: 7.5rem;
+      font-weight: 900;
+      line-height: 1;
+    }
 
-        /* global list style */
-        ul {
-            list-style: none;
-        }
+    .preview-card h3 {
+      margin: 8px 0 10px;
+      color: #332d70;
+      font-size: 1.25rem;
+    }
 
-        ul li {
-            margin: 0.5rem 0;
-            position: relative;
-            padding-left: 1.6rem;
-        }
+    .preview-card p { margin: 0 0 20px; color: var(--muted); }
+    .preview-icon {
+      display: inline-grid;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border: 1px solid #dfdcfa;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #f1efff, #e9f9fb);
+      box-shadow: 0 8px 18px rgba(71, 59, 153, .1);
+      font-size: 1.45rem;
+    }
 
-        ul li::before {
-            content: "▹";
-            color: #8b5cf6;
-            font-weight: bold;
-            font-size: 0.9rem;
-            position: absolute;
-            left: 0.2rem;
-        }
+    .open-detail {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 10px 15px;
+      border-radius: 12px;
+      color: #fff;
+      background: linear-gradient(135deg, var(--purple), var(--violet));
+      font-weight: 750;
+      box-shadow: 0 9px 20px rgba(98, 85, 217, .22);
+    }
 
-        /* soft skills pills */
-        .soft-skills-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.7rem;
-            margin-top: 0.5rem;
-        }
+    .open-detail:hover { transform: translateY(-2px); box-shadow: 0 13px 25px rgba(98, 85, 217, .3); }
 
-        .soft-skill {
-            background: #f5efff;
-            border: none;
-            padding: 0.35rem 1.2rem;
-            border-radius: 40px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            color: #4f2f9a;
-            transition: all 0.2s;
-        }
+    footer {
+      padding: 35px clamp(20px, 6vw, 68px);
+      color: #f3f2ff;
+      background: #231d49;
+    }
 
-        .soft-skill:hover {
-            background: #e9dfff;
-            transform: translateY(-2px);
-        }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
 
-        .personal-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            align-items: baseline;
-            margin-top: 0.3rem;
-            background: #faf7ff;
-            padding: 0.8rem 1rem;
-            border-radius: 1.2rem;
-        }
+    footer h2 { margin: 0 0 5px; font-size: 1.35rem; }
+    footer p { margin: 0; color: #c9c6e1; }
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 9px; }
+    .footer-links a {
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 10px;
+      text-decoration: none;
+      background: rgba(255,255,255,.06);
+    }
+    .copyright { margin-top: 23px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.12); font-size: .86rem; }
 
-        .personal-row strong {
-            color: #4a2b8a;
-        }
+    /* Modal detail experience */
+    .modal-layer[hidden] { display: none; }
+    .modal-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: clamp(12px, 3vw, 32px);
+      background: rgba(19, 14, 50, .52);
+      backdrop-filter: blur(14px) saturate(.8);
+      animation: fadeIn .18s ease-out;
+    }
 
-        /* footer purple touch */
-        .purple-footer {
-            background: #faf7fe;
-            padding: 1rem 2.5rem;
-            text-align: center;
-            font-size: 0.8rem;
-            color: #4e3a72;
-            border-top: 1px solid #ede4fc;
-        }
+    .modal {
+      position: relative;
+      width: min(940px, 100%);
+      max-height: min(88vh, 880px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 24px;
+      background: rgba(255,255,255,.97);
+      box-shadow: var(--shadow);
+      animation: riseIn .22s ease-out;
+    }
 
-        .purple-footer a {
-            color: #6c2bd9;
-            text-decoration: none;
-            font-weight: 500;
-            margin: 0 4px;
-        }
+    .modal-accent { height: 7px; background: linear-gradient(90deg, var(--purple), var(--violet), var(--cyan)); }
+    .modal-header { padding: 25px 72px 17px 30px; border-bottom: 1px solid var(--line); }
+    .modal-kicker { margin: 0 0 3px; color: var(--purple); font-size: .76rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .modal-title { margin: 0; color: #2c265f; font-size: clamp(1.55rem, 4vw, 2.25rem); line-height: 1.15; }
 
-        .purple-footer a:hover {
-            text-decoration: underline;
-        }
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 43px;
+      height: 43px;
+      border: 1px solid #dfdeec;
+      border-radius: 50%;
+      color: #3a3567;
+      background: #f7f6fc;
+      cursor: pointer;
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .modal-close:hover { color: #fff; background: var(--purple); }
 
-        /* badges for tools */
-        .skill-badge-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 12px 0 0;
-        }
-        .pill-badge {
-            background: #efe8ff;
-            color: #4b1e9e;
-            padding: 0.2rem 0.9rem;
-            border-radius: 40px;
-            font-size: 0.75rem;
-            font-weight: 500;
-        }
+    .modal-body { padding: 26px 30px 18px; overflow-y: auto; overscroll-behavior: contain; }
+    .modal-body h3 { margin: 22px 0 7px; color: #3a337c; font-size: 1.12rem; }
+    .modal-body h3:first-child { margin-top: 0; }
+    .modal-body p { margin: 0 0 12px; }
+    .modal-body ul { margin: 7px 0 15px; padding-left: 22px; }
+    .modal-body li { margin: 6px 0; }
+    .modal-body .lead { color: #343b55; font-size: 1.06rem; }
 
-        @media (max-width: 750px) {
-            body {
-                padding: 20px 16px;
-            }
-            .section {
-                padding: 1.4rem 1.5rem;
-            }
-            .purple-header h1 {
-                font-size: 1.9rem;
-            }
-            .contact-modern {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 8px;
-                padding: 0.8rem 1.5rem;
-            }
-            .job-header {
-                flex-direction: column;
-                gap: 5px;
-            }
-        }
-    </style>
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .detail-card {
+      padding: 17px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: var(--surface-soft);
+    }
+    .detail-card h3 { margin-top: 0; }
+
+    .timeline-item,
+    .project-item {
+      margin-bottom: 17px;
+      padding: 17px 18px;
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--purple);
+      border-radius: 14px;
+      background: #fbfbff;
+    }
+    .timeline-item:last-child,
+    .project-item:last-child { margin-bottom: 0; }
+    .timeline-item h3,
+    .project-item h3 { margin: 0 0 3px; }
+    .meta { margin: 0 0 8px !important; color: var(--muted); font-size: .9rem; font-weight: 650; }
+    .tag {
+      display: inline-block;
+      margin: 0 5px 7px 0;
+      padding: 3px 9px;
+      border-radius: 999px;
+      color: #443b93;
+      background: #eceafd;
+      font-size: .75rem;
+      font-weight: 780;
+    }
+
+    .cross-link {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+      padding: 13px 15px;
+      border: 1px dashed #bdb8ec;
+      border-radius: 12px;
+      color: #48416f;
+      background: #f6f4ff;
+    }
+    .cross-link button {
+      padding: 7px 11px;
+      border: 0;
+      border-radius: 9px;
+      color: #fff;
+      background: var(--purple);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .contact-panel { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+    .contact-card {
+      display: block;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      text-decoration: none;
+      background: #f9f9fd;
+      overflow-wrap: anywhere;
+    }
+    .contact-card:hover { border-color: #aaa2eb; background: #f3f1ff; }
+    .contact-label { display: block; margin-bottom: 3px; color: var(--muted); font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+
+    .modal-footer {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 15px 22px;
+      border-top: 1px solid var(--line);
+      background: #fafafd;
+    }
+    .modal-nav {
+      min-width: 118px;
+      padding: 10px 14px;
+      border: 1px solid #d9d8e8;
+      border-radius: 11px;
+      color: #38335f;
+      background: #fff;
+      cursor: pointer;
+      font-weight: 750;
+    }
+    .modal-nav:hover { border-color: var(--purple); color: var(--purple-dark); background: #f4f2ff; }
+    #prevButton { justify-self: start; }
+    #nextButton { justify-self: end; }
+    .modal-nav.is-invisible { visibility: hidden; pointer-events: none; }
+    .page-status { color: var(--muted); font-size: .84rem; text-align: center; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes riseIn { from { opacity: 0; transform: translateY(18px) scale(.985); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 780px) {
+      .page-shell { margin: 0; border: 0; border-radius: 0; }
+      .hero { min-height: auto; padding-top: 45px; }
+      .hero-grid { grid-template-columns: 1fr; }
+      .avatar { width: 118px; border-radius: 26px; }
+      .section-intro { display: block; }
+      .section-intro p { margin-top: 10px; }
+      .preview-grid, .detail-grid, .contact-panel { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .footer-links { justify-content: flex-start; }
+      .modal-layer { padding: 0; }
+      .modal { width: 100%; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
+      .modal-header { padding: 20px 64px 14px 20px; }
+      .modal-body { padding: 20px; }
+      .modal-close { top: 14px; right: 13px; }
+      .modal-footer { padding: 12px; }
+      .modal-nav { min-width: 92px; padding: 9px 10px; font-size: .87rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+
+    @media print {
+      body > * { display: none !important; }
+      body::before {
+        content: "Portfolio printing is disabled. Please use the View / Print Resume button to open the original resume PDF.";
+        display: block;
+        max-width: 680px;
+        margin: 40px auto;
+        padding: 24px;
+        border: 2px solid #32267f;
+        color: #192038;
+        background: #fff;
+        font: 700 18px/1.5 "Segoe UI", Arial, sans-serif;
+        text-align: center;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="resume-container">
-        <!-- Purple header with white text gradient -->
-        <div class="purple-header">
-            <h1>Sriram Thanigachalam</h1>
-            <div class="header-badge">IT Infra & Operations Lead | Power Platform Specialist</div>
+  <div class="page-shell" id="pageShell">
+    <header class="hero">
+      <div class="hero-grid">
+        <div>
+          <p class="eyebrow">Enterprise IT • Automation • Modernization</p>
+          <h1>Sriram<br>Thanigachalam</h1>
+           <p class="hero-lead">Enterprise IT leader with 12+ years of experience delivering secure infrastructure, reliable service operations, and practical Microsoft Power Platform automation.</p>
+           <div class="hero-actions">
+             <a class="resume-btn" href="./Sriram_Thanigachalam_Updated_Resume_2026.pdf" target="_blank" rel="noopener noreferrer" aria-label="Open the original resume PDF in a new tab for viewing, downloading, or printing">🖨️ View / Print Resume</a>
+           </div>
         </div>
+         <img class="avatar" src="./ST_IMG.jpg" alt="Professional profile photo of Sriram Thanigachalam" width="180" height="180">
+      </div>
 
-        <!-- Contact info with modern chip design -->
-        <div class="contact-modern">
-            <div class="contact-chip">📧 <a href="mailto:sriram.thanigachalam">Sriram.THANIGACHALAM</a></div>
-            <div class="contact-chip">📞 +91 95971 07163</div>
-            <div class="contact-chip">📍 Bengaluru, Karnataka, India</div>
-            <div class="contact-chip">🗣️ Languages: English, Tamil, Kannada</div>
-            <div class="contact-chip">🌍 Open to relocation and travel</div>
-        </div>
+      <div class="role-cloud" aria-label="Professional focus areas">
+        <span class="role-chip">IT Infrastructure Manager</span>
+        <span class="role-chip">IT Operations Manager</span>
+        <span class="role-chip">IT Service Delivery</span>
+        <span class="role-chip">Digital Transformation</span>
+        <span class="role-chip">SharePoint Administrator</span>
+        <span class="role-chip">Power Apps Developer</span>
+        <span class="role-chip">Power Platform Automation</span>
+        <span class="role-chip">Systems &amp; Network Infrastructure</span>
+      </div>
+    </header>
 
-        <!-- Professional summary -->
-        <section class="section">
-            <div class="section-title">
-                <span>📋</span> PROFESSIONAL SUMMARY
-            </div>
-            <p class="summary-text">IT Infrastructure & Power Platform Engineer with 10+ years of experience, including successful international infrastructure deployment (Malaysia), IT Service Management, and process automation. Skilled in Power Apps, Power Automate, VMware, Hyper-V, Backup Management, Firewall Management, and Infrastructure Monitoring. Proven ability to manage cross-border IT projects, vendor coordination, and service improvement.</p>
-        </section>
-
-        <!-- Areas of expertise (3 columns modern) -->
-                <section class="section" id="areas-of-expertise">
-                    <div class="section-title">
-                        <span>🛠️</span> AREAS OF EXPERTISE
-                    </div>
-                    <div class="expertise-grid">
-                        <div class="expertise-card">
-                            <h3><button class="expertise-btn" data-target="exp-1" aria-expanded="false">Infrastructure & Operations</button></h3>
-                            <ul id="exp-1">
-                                <li>IT Infrastructure Planning & Enterprise IT Ops</li>
-                                <li>Fortinet & Sophos Firewall Management</li>
-                                <li>VMware ESXi, Hyper-V, Windows Server & WSUS</li>
-                                <li>Backup, Storage & Virtualization</li>
-                                <li>LAN/WAN, VPN & Remote Access</li>
-                            </ul>
-                        </div>
-                        <div class="expertise-card">
-                            <h3><button class="expertise-btn" data-target="exp-2" aria-expanded="false">Leadership & Management</button></h3>
-                            <ul id="exp-2">
-                                <li>Daily Scrum Coordination & Team Management</li>
-                                <li>Intern Hiring, Training & 30-60-90 Planning</li>
-                                <li>Vendor Management & Cost Optimization</li>
-                                <li>Policy Compliance & Operational Reporting</li>
-                                <li>Leadership Support & Cross-border Projects</li>
-                            </ul>
-                        </div>
-                        <div class="expertise-card">
-                            <h3><button class="expertise-btn" data-target="exp-3" aria-expanded="false">Automation & Monitoring</button></h3>
-                            <ul id="exp-3">
-                                <li>Power Apps Development & Power Automate</li>
-                                <li>SharePoint Online Integration</li>
-                                <li>Snipe-IT Asset Management</li>
-                                <li>NetBox Documentation & Uptime Kuma</li>
-                                <li>Infrastructure Monitoring & Analytics</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Modal & backdrop (inserted once) -->
-                    <div id="expertise-backdrop" class="backdrop" hidden></div>
-                    <div id="expertise-modal" class="expertise-modal" role="dialog" aria-modal="true" hidden>
-                        <button id="expertise-close" class="expertise-close" aria-label="Close">×</button>
-                        <div id="expertise-modal-content" class="expertise-modal-content"></div>
-                    </div>
-                </section>
-
-                <style>
-                /* Basic layout */
-                .expertise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-                .expertise-card{padding:1rem;border-radius:6px}
-
-                /* Headings act as buttons */
-                .expertise-btn{background:none;border:none;padding:0;font-size:1.1rem;font-weight:700;cursor:pointer;color:inherit}
-
-                /* Hide bullet lists on screen; they'll appear in modal. */
-                .expertise-card ul{display:none;margin:0.5rem 0 0 1rem}
-
-                /* Backdrop and blur */
-                .backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.25);backdrop-filter:blur(3px);z-index:998}
-                .blurred{filter:blur(4px);opacity:0.9}
-
-                /* Modal styling */
-                .expertise-modal{position:absolute;z-index:999;min-width:260px;max-width:420px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(0,0,0,0.2);padding:1rem}
-                .expertise-modal-content{color:#111}
-                .expertise-close{position:absolute;top:6px;right:8px;background:none;border:none;font-size:20px;cursor:pointer}
-
-                /* Small screens: center modal */
-                @media (max-width:640px){.expertise-modal{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:90%;max-width:90%}}
-
-                /* Print: show all lists under headings and hide modal/backdrop */
-                @media print{
-                    .expertise-btn{all:unset;display:block;font-size:1.1rem;font-weight:700}
-                    .expertise-card ul{display:block !important}
-                    .backdrop,.expertise-modal,.expertise-close{display:none !important}
-                }
-                </style>
-
-                <script>
-                (function(){
-                    const buttons = document.querySelectorAll('.expertise-btn');
-                    const modal = document.getElementById('expertise-modal');
-                    const modalContent = document.getElementById('expertise-modal-content');
-                    const backdrop = document.getElementById('expertise-backdrop');
-                    const closeBtn = document.getElementById('expertise-close');
-                    const grid = document.querySelector('.expertise-grid');
-
-                    function openModal(targetId, anchorRect){
-                        const list = document.getElementById(targetId);
-                        if(!list) return;
-                        // Clone list content into modal
-                        modalContent.innerHTML = '';
-                        const clone = list.cloneNode(true);
-                        clone.style.display = 'block';
-                        modalContent.appendChild(clone);
-
-                        // Position modal under the heading (anchorRect)
-                        const modalWidth = Math.min(420, Math.max(260, anchorRect.width));
-                        modal.style.width = modalWidth + 'px';
-                        const left = Math.max(8, anchorRect.left + window.scrollX);
-                        const top = anchorRect.bottom + window.scrollY + 8;
-                        modal.style.left = left + 'px';
-                        modal.style.top = top + 'px';
-
-                        backdrop.hidden = false; modal.hidden = false;
-                        grid.classList.add('blurred');
-                        document.body.style.overflow = 'hidden';
-                        list.setAttribute('aria-hidden','true');
-                    }
-
-                    function closeModal(){
-                        backdrop.hidden = true; modal.hidden = true;
-                        grid.classList.remove('blurred');
-                        document.body.style.overflow = '';
-                        modalContent.innerHTML = '';
-                    }
-
-                    buttons.forEach(btn=>{
-                        btn.addEventListener('click', function(e){
-                            const target = btn.dataset.target;
-                            // If printing, let default reveal happen
-                            if(window.matchMedia && window.matchMedia('print').matches) return;
-                            const rect = btn.getBoundingClientRect();
-                            openModal(target, rect);
-                            btn.setAttribute('aria-expanded','true');
-                        });
-                    });
-
-                    closeBtn.addEventListener('click', closeModal);
-                    backdrop.addEventListener('click', closeModal);
-                    window.addEventListener('keydown', function(e){ if(e.key==='Escape') closeModal(); });
-
-                    // Ensure that when printing, lists are visible under headings (no JS needed beyond CSS), but
-                    // if user triggers print while modal open, close it.
-                    window.matchMedia('print').addListener(function(m){ if(m.matches) closeModal(); });
-                })();
-                </script>
-
-                <!-- Professional experience (fully detailed) -->
-                        <section class="section" id="professional-experience">
-                            <div class="section-title">
-                                <span>💼</span> PROFESSIONAL EXPERIENCE
-                            </div>
-
-                            <!-- Styles for cards, buttons, modal and print behavior -->
-                            <style>
-                                /* Card layout */
-                                #professional-experience { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
-                                .job-card { background: #fff; border-radius: 10px; box-shadow: 0 6px 18px rgba(15,23,42,0.06); padding: 18px; margin: 18px 0; border: 1px solid rgba(15,23,42,0.04); }
-                                .job-card-header { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; }
-                                .company-name { font-size:1.05rem; font-weight:700; color:#0f172a; }
-                                .position-loc { display:flex; align-items:center; gap:8px; color:#334155; margin-top:6px; }
-                                .position { font-size:0.98rem; font-weight:600; }
-                                .sep { color:#94a3b8; }
-                                .job-date { font-size:0.9rem; color:#475569; white-space:nowrap; margin-left:auto; }
-                                .job-actions { display:flex; gap:12px; margin-top:12px; }
-                                .card-btn { background:#f8fafc; border:1px solid #e6eef6; padding:10px 14px; border-radius:10px; cursor:pointer; display:inline-flex; align-items:center; gap:8px; transition:transform .12s ease, box-shadow .12s ease; font-weight:600; color:#0f172a; }
-                                .card-btn:hover { transform:translateY(-3px); box-shadow:0 6px 14px rgba(2,6,23,0.08); }
-                                .card-btn .icon { font-size:1.05rem; }
-                                .details { display:none; margin-top:12px; color:#0f172a; }
-                                .details h4 { margin:6px 0; font-size:0.98rem; }
-                                .details ul { margin:8px 0 0 20px; }
-
-                                /* Modal */
-                                .modal-overlay { position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:rgba(2,6,23,0.45); z-index:1200; }
-                                .modal { background:#fff; max-width:820px; width:92%; border-radius:12px; padding:18px 18px 22px; box-shadow:0 18px 40px rgba(2,6,23,0.4); position:relative; }
-                                .modal h3 { margin:0 0 8px 0; font-size:1.05rem; }
-                                .modal .modal-body { max-height:60vh; overflow:auto; }
-                                .modal .close { position:absolute; right:12px; top:10px; background:transparent; border:none; font-size:1.1rem; cursor:pointer; }
-
-                                /* Blur background when modal open */
-                                body.modal-open #professional-experience { filter:blur(4px) brightness(.96); }
-
-                                /* Responsive: buttons side-by-side wrap on small screens */
-                                @media (max-width:640px){ .job-actions{ flex-wrap:wrap; } }
-
-                                /* Print: expand all details and remove modal dependency */
-                                @media print {
-                                    .card-btn, .modal-overlay, .close { display:none !important; }
-                                    .job-card { box-shadow:none; border: none; page-break-inside: avoid; }
-                                    .details { display:block !important; }
-                                    body { filter:none !important; }
-                                }
-                            </style>
-
-
-                            <!-- Sonovision Aetos -->
-                            <div class="job-card" data-company="sonovision">
-                                <div class="job-card-header">
-                                    <div>
-                                        <div class="company-name">Sonovision Aetos Technical Service Pvt Ltd</div>
-                                        <div class="position-loc"><div class="position">IT Infrastructure Lead</div><div class="sep">|</div><div class="location">📍 Bengaluru, India</div></div>
-                                    </div>
-                                    <div class="job-date">01/2024 – Present</div>
-                                </div>
-                                <div class="job-actions">
-                                    <button class="card-btn" data-company="sonovision" data-type="responsibilities"><span class="icon">📝</span> Key Responsibilities</button>
-                                    <button class="card-btn" data-company="sonovision" data-type="projects"><span class="icon">📁</span> Key Infra Projects</button>
-                                    <button class="card-btn" data-company="sonovision" data-type="power"><span class="icon">⚡</span> Key Power Platform Projects</button>
-                                </div>
-                                <!-- Hidden detail sections (used for modal & print) -->
-                                <div class="details" id="sonovision-responsibilities">
-                                    <h4>Key Responsibilities</h4>
-                                    <ul>
-                                        <li>Managed end-to-end IT infrastructure operations, system availability & service continuity.</li>
-                                        <li>Conducted daily scrum meetings, Incident & Service Request management for global IT services.</li>
-                                        <li>Led intern onboarding, structured 30-60-90 day training for support teams.</li>
-                                        <li>Administered Snipe-IT, NetBox, Uptime Kuma across lab & production environments.</li>
-                                        <li>Presented weekly operational 4 Box Reports to leadership.</li>
-                                    </ul>
-                                </div>
-                                <div class="details" id="sonovision-projects">
-                                    <h4>Infrastructure</h4>
-                                    <ul>
-                                        <li>Led Malaysia office setup: servers, Hyper-V, backup, site-to-site VPN (1-week deployment).</li>
-                                        <li>Shifted Pune office & streamlined IT processes during 6-month assignment.</li>
-                                        <li>Bangalore hardware refresh (servers & storage) – improved reliability & performance.</li>
-                                        <li>Ongoing Bangalore office migration ensuring zero-downtime transition.</li>
-                                        <li>Full infrastructure documentation using NetBox for Malaysia facility.</li>
-                                    </ul>
-                                    <!-- Power Platform details moved to dedicated section to avoid duplication -->
-                                </div>
-                                <div class="details" id="sonovision-power">
-                                    <h4>Power Platform & Automation</h4>
-                                    <ul>
-                                        <li>Query Tracker Power App – eliminated manual Excel tracking for production team.</li>
-                                        <li>Offer Contract Management Power App – replaced hard copy storage & Excel tracking.</li>
-                                        <li>Power Automate workflows for Job Folder creation & notifications – saved 1 man-day/week.</li>
-                                        <li>SharePoint Online + Power Platform integration for automated document workflows.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Amphenol Interconnect -->
-                            <div class="job-card" data-company="amphenol-interconnect">
-                                <div class="job-card-header">
-                                    <div>
-                                        <div class="company-name">Amphenol Interconnect India Pvt Ltd (Times Microwave Systems)</div>
-                                        <div class="position-loc"><div class="position">IT & Network Admin Engineer</div><div class="sep">|</div><div class="location">📍 Bengaluru, India</div></div>
-                                    </div>
-                                    <div class="job-date">12/2022 – 01/2024</div>
-                                </div>
-                                <div class="job-actions">
-                                    <button class="card-btn" data-company="amphenol-interconnect" data-type="responsibilities"><span class="icon">📝</span> Key Responsibilities</button>
-                                    <button class="card-btn" data-company="amphenol-interconnect" data-type="projects"><span class="icon">📁</span> Key Infra Projects</button>
-                                </div>
-                                <div class="details" id="amphenol-interconnect-responsibilities">
-                                    <h4>Key Responsibilities</h4>
-                                    <ul>
-                                        <li>Designed IT infrastructure for 100+ users (LAN/WAN, VPN, network security).</li>
-                                        <li>Managed NAS storage for high availability & business continuity.</li>
-                                        <li>Collaborated with leadership on IT service improvements & vendor negotiations.</li>
-                                        <li>Deployed VMware ESXi environments & WSUS for centralized patch management.</li>
-                                        <li>Implemented Poly Studio X50 video conferencing & preventive maintenance.</li>
-                                    </ul>
-                                </div>
-                                <div class="details" id="amphenol-interconnect-projects">
-                                    <h4>Infrastructure Initiatives</h4>
-                                    <ul>
-                                        <li>Designed and implemented LAN/WAN topology and secure VPN connectivity for multi-site operations.</li>
-                                        <li>Implemented centralized NAS and backup strategies to ensure business continuity.</li>
-                                        <li>Introduced centralized patch management (WSUS) and virtualization using VMware ESXi.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Amphenol Omniconnect -->
-                            <div class="job-card" data-company="amphenol-omniconnect">
-                                <div class="job-card-header">
-                                    <div>
-                                        <div class="company-name">Amphenol Omniconnect India Pvt Ltd</div>
-                                        <div class="position-loc"><div class="position">Junior System Administrator</div><div class="sep">|</div><div class="location">📍 Chennai, India</div></div>
-                                    </div>
-                                    <div class="job-date">11/2015 – 10/2020</div>
-                                </div>
-                                <div class="job-actions">
-                                    <button class="card-btn" data-company="amphenol-omniconnect" data-type="responsibilities"><span class="icon">📝</span> Key Responsibilities</button>
-                                </div>
-                                <div class="details" id="amphenol-omniconnect-responsibilities">
-                                    <h4>Key Responsibilities</h4>
-                                    <ul>
-                                        <li>Installed Windows servers, supported LAN/WAN infrastructure for new facilities.</li>
-                                        <li>Managed Fortinet & Sophos firewalls including site-to-site VPN.</li>
-                                        <li>Implemented backup & disaster recovery solutions for data protection.</li>
-                                        <li>System monitoring, patch management & enterprise security operations.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Yi Networks -->
-                            <div class="job-card" data-company="yi-networks">
-                                <div class="job-card-header">
-                                    <div>
-                                        <div class="company-name">Yi Networks</div>
-                                        <div class="position-loc"><div class="position">Desktop Support Engineer</div><div class="sep">|</div><div class="location">📍 Chennai, India</div></div>
-                                    </div>
-                                    <div class="job-date">07/2014 – 10/2015</div>
-                                </div>
-                                <div class="job-actions">
-                                    <button class="card-btn" data-company="yi-networks" data-type="responsibilities"><span class="icon">📝</span> Key Responsibilities</button>
-                                </div>
-                                <div class="details" id="yi-networks-responsibilities">
-                                    <h4>Key Responsibilities</h4>
-                                    <ul>
-                                        <li>Provided end-user support for hardware, software & network incidents.</li>
-                                        <li>Performed OS upgrades, enterprise app installations & user access management.</li>
-                                        <li>Monitored daily system performance and resolved technical tickets.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                        </section>
-
-                        <!-- Modal overlay (moved outside main content to avoid being blurred) -->
-                        <div class="modal-overlay" id="modalOverlay" aria-hidden="true">
-                            <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-                                <button class="close" id="modalClose" aria-label="Close">✕</button>
-                                <h3 id="modalTitle">Details</h3>
-                                <div class="modal-body" id="modalBody"></div>
-                            </div>
-                        </div>
-
-                        <!-- Interaction script (placed after overlay so elements exist before script runs) -->
-                        <script>
-                            (function(){
-                                const overlay = document.getElementById('modalOverlay');
-                                const modalBody = document.getElementById('modalBody');
-                                const modalTitle = document.getElementById('modalTitle');
-                                const closeBtn = document.getElementById('modalClose');
-
-                                function openModal(title, contentHtml){
-                                    modalTitle.textContent = title;
-                                    modalBody.innerHTML = contentHtml;
-                                    overlay.style.display = 'flex';
-                                    overlay.setAttribute('aria-hidden','false');
-                                    document.body.classList.add('modal-open');
-                                }
-                                function closeModal(){
-                                    overlay.style.display = 'none';
-                                    overlay.setAttribute('aria-hidden','true');
-                                    document.body.classList.remove('modal-open');
-                                    modalBody.innerHTML = '';
-                                }
-
-                                document.addEventListener('click', function(e){
-                                    const btn = e.target.closest('.card-btn');
-                                    if(btn){
-                                        const company = btn.getAttribute('data-company');
-                                        const type = btn.getAttribute('data-type');
-                                        // determine which detail block to show
-                                        let id = company + '-' + type;
-                                        // handle special mapping where projects combines sections for sonovision
-                                        if(company === 'sonovision' && type === 'projects') id = 'sonovision-projects';
-                                        const detail = document.getElementById(id);
-                                        if(detail){
-                                            openModal(detail.querySelector('h4')? detail.querySelector('h4').textContent : 'Details', detail.innerHTML);
-                                        } else {
-                                            openModal('Details', '<p>No details available.</p>');
-                                        }
-                                    }
-                                    if(e.target === overlay) closeModal();
-                                });
-
-                                closeBtn.addEventListener('click', closeModal);
-                                document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
-                            })();
-                        </script>
-                        </section>
-        <!-- Education -->
-        <section class="section">
-            <div class="section-title">
-                <span>🎓</span> EDUCATION
-            </div>
-            <div><strong>Diploma in Computer Technology</strong><br>K.S. Rangasamy Institute of Technology | 2014</div>
-            <div class="skill-badge-group">
-                <span class="pill-badge">Computer Technology</span>
-                <span class="pill-badge">Infrastructure Engineering</span>
-            </div>
-        </section>
-
-        <!-- Soft Skills (exactly from document) -->
-        <section class="section">
-            <div class="section-title">
-                <span>🧠</span> SOFT SKILLS
-            </div>
-            <div class="soft-skills-list">
-                <span class="soft-skill">Leadership & Team Coordination</span>
-                <span class="soft-skill">Communication Skills</span>
-                <span class="soft-skill">Problem Solving</span>
-                <span class="soft-skill">Analytical Thinking</span>
-                <span class="soft-skill">Planning & Execution</span>
-                <span class="soft-skill">Adaptability</span>
-                <span class="soft-skill">Team Collaboration</span>
-            </div>
-        </section>
-
-        <!-- Personal details + Languages + Relocation -->
-        <section class="section">
-            <div class="section-title">
-                <span>👤</span> PERSONAL DETAILS
-            </div>
-            <div class="personal-row">
-                <div><strong>🗣️ Languages:</strong> Tamil, English & Kannada</div>
-                <div><strong>✈️ Willing to Relocate / Travel:</strong> Yes (Domestic / International)</div>
-                <div><strong>📍 Current Base:</strong> Bengaluru, India</div>
-            </div>
-        </section>
-
-       <!-- Footer purple-white theme -->
-        <div class="purple-footer">
-            🔗 Connect with me on <a href="https://www.linkedin.com/in/sriramthanigachalam/" target="_blank" rel="noopener noreferrer">LinkedIn</a> &nbsp;|&nbsp;
-            📧 <a href="mailto:Sriram.thanigachalam@outlook.com?subject=Opportunity%20at%20%5BCompany%5D%20%E2%80%94%20%5BRole%5D%20that%20matches%20your%20background&body=Hi%20Sriram%2C%0D%0A%0D%0AI%20reviewed%20your%20profile%20and%20experience%20in%20%5Bskill%2Farea%5D.%0D%0A%0D%0AWe%20have%20a%20%5Brole%5D%20at%20%5BCompany%5D%20that%20fits%20your%20background.%0D%0A%0D%0AWould%20you%20be%20open%20to%20a%2015%E2%80%9320%20minute%20call%20to%20discuss%3F%20Please%20share%20availability.%0D%0A%0D%0ARegards%2C%20%5BRecruiter%20Name%5D" target="_blank" rel="noopener noreferrer">Email me</a> &nbsp;|&nbsp;
-            <br>© 2026 Sriram THANIGACHALAM. All rights reserved.
-        </div>
+    <div class="contact-strip" aria-label="Primary contact details">
+      <a href="mailto:Sriram.thanigachalam@outlook.com">✉️ Sriram.thanigachalam@outlook.com</a>
+      <a href="tel:+919597107163">☎️ +91 95971 07163</a>
+      <a href="https://in.linkedin.com/in/sriramthanigachalam" target="_blank" rel="noopener noreferrer">in LinkedIn</a>
     </div>
+
+    <nav class="quick-select" aria-label="Quick select profile topics">
+      <button type="button" data-open="about">About</button>
+      <button type="button" data-open="expertise">Expertise</button>
+      <button type="button" data-open="experience">Experience</button>
+      <button type="button" data-open="projects">Projects</button>
+      <button type="button" data-open="education">Education</button>
+      <button type="button" data-open="soft-skills">Soft Skills</button>
+      <button type="button" data-open="contact">Contact</button>
+    </nav>
+
+    <main>
+      <div class="section-intro">
+        <div>
+          <p class="eyebrow" style="color:#6255d9">Quick profile</p>
+          <h2>Select a topic to explore</h2>
+        </div>
+        <p>Each topic opens in a focused window while the portfolio softly blurs in the background. Use Back and Next to move through the complete profile.</p>
+      </div>
+
+      <div class="preview-grid">
+        <article class="preview-card" data-number="01">
+          <span class="preview-icon" aria-hidden="true">👤</span>
+          <h3>About</h3>
+          <p>Leadership profile, 12+ years of enterprise IT experience, and the professional value delivered across infrastructure and automation.</p>
+          <button class="open-detail" type="button" data-open="about">View profile <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="02">
+          <span class="preview-icon" aria-hidden="true">⚙️</span>
+          <h3>Expertise</h3>
+          <p>Infrastructure, IT service delivery, network security, virtualization, SharePoint, Power Apps, automation, and monitoring capabilities.</p>
+          <button class="open-detail" type="button" data-open="expertise">View expertise <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="03">
+          <span class="preview-icon" aria-hidden="true">🏢</span>
+          <h3>Experience</h3>
+          <p>Career history from desktop and systems support through infrastructure leadership, with related project highlights for each employer.</p>
+          <button class="open-detail" type="button" data-open="experience">View experience <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="04">
+          <span class="preview-icon" aria-hidden="true">🚀</span>
+          <h3>Projects</h3>
+          <p>Office relocations, international deployment, infrastructure modernization, greenfield setup, Power Apps, and SharePoint automation.</p>
+          <button class="open-detail" type="button" data-open="projects">View projects <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="05">
+          <span class="preview-icon" aria-hidden="true">🎓</span>
+          <h3>Education</h3>
+          <p>Computer technology education, language capability, and availability for relocation and international travel.</p>
+          <button class="open-detail" type="button" data-open="education">View education <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="06">
+          <span class="preview-icon" aria-hidden="true">🤝</span>
+          <h3>Soft Skills</h3>
+          <p>Team leadership, decision-making, stakeholder communication, problem-solving, vendor management, and change coordination.</p>
+          <button class="open-detail" type="button" data-open="soft-skills">View soft skills <span aria-hidden="true">→</span></button>
+        </article>
+
+        <article class="preview-card" data-number="07" style="grid-column:1 / -1">
+          <span class="preview-icon" aria-hidden="true">✉️</span>
+          <h3>Contact</h3>
+          <p>Connect by email, phone, LinkedIn, or the published portfolio for IT infrastructure, service delivery, SharePoint, Power Apps, and digital transformation opportunities.</p>
+          <button class="open-detail" type="button" data-open="contact">Open contact options <span aria-hidden="true">→</span></button>
+        </article>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h2>Let’s connect</h2>
+          <p>IT infrastructure • service delivery • digital transformation • Power Platform</p>
+           <p>📍 Bengaluru, Karnataka, India</p>
+        </div>
+        <div class="footer-links" aria-label="Footer contact links">
+          <a href="https://in.linkedin.com/in/sriramthanigachalam" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="mailto:Sriram.thanigachalam@outlook.com">Email</a>
+          <a href="tel:+919597107163">+91 95971 07163</a>
+           <a href="./Sriram_Thanigachalam_Updated_Resume_2026.pdf" target="_blank" rel="noopener noreferrer">View / Print Resume</a>
+          <a href="https://sriramthaniga.github.io/knowaboutme/" target="_blank" rel="noopener noreferrer">Portfolio</a>
+        </div>
+      </div>
+      <p class="copyright">© 2026–2027 Sriram Thanigachalam. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <div class="modal-layer" id="modalLayer" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalContent">
+      <div class="modal-accent" aria-hidden="true"></div>
+      <button class="modal-close" id="closeModal" type="button" aria-label="Close profile details">×</button>
+      <header class="modal-header">
+        <p class="modal-kicker" id="modalKicker">Profile detail</p>
+        <h2 class="modal-title" id="modalTitle">About</h2>
+      </header>
+      <div class="modal-body" id="modalContent"></div>
+      <footer class="modal-footer">
+        <button class="modal-nav" id="prevButton" type="button">← Back</button>
+        <span class="page-status" id="pageStatus" aria-live="polite"></span>
+        <button class="modal-nav" id="nextButton" type="button">Next →</button>
+      </footer>
+    </section>
+  </div>
+
+  <template id="panel-about" data-title="Professional Summary" data-kicker="01 • About">
+    <p class="lead"><strong>Results-driven IT Infrastructure &amp; Operations professional with 12+ years of experience</strong> in enterprise IT management, service delivery, infrastructure modernization, and digital transformation.</p>
+    <p>Experienced in IT operations leadership, team development, strategic infrastructure planning, vendor management, and cost optimization. Successfully delivered multi-site infrastructure programs, including office relocations, server modernization, a greenfield environment, and an international IT deployment in Malaysia.</p>
+    <div class="detail-grid">
+      <div class="detail-card"><h3>Lead</h3><p>Coordinate IT teams, operational priorities, incidents, vendors, training, and management reporting.</p></div>
+      <div class="detail-card"><h3>Modernize</h3><p>Improve servers, storage, virtualization, network services, resilience, and multi-site infrastructure.</p></div>
+      <div class="detail-card"><h3>Automate</h3><p>Build Power Apps, Power Automate, and SharePoint Online solutions that reduce manual work.</p></div>
+    </div>
+    <h3>Professional positioning</h3>
+    <p>IT Infrastructure Manager • IT Operations Manager • IT Service Delivery • Digital Transformation • SharePoint Administration • Power Apps Development • Power Platform Automation</p>
+  </template>
+
+  <template id="panel-expertise" data-title="Areas of Expertise" data-kicker="02 • Expertise">
+    <div class="detail-grid">
+      <div class="detail-card">
+        <h3>Infrastructure &amp; Operations</h3>
+        <ul>
+          <li>Enterprise infrastructure planning, deployment, and operations</li>
+          <li>LAN/WAN, VPN, Fortinet and Sophos security</li>
+          <li>VMware ESXi, Hyper-V, Windows Server, backup, and disaster recovery</li>
+          <li>Server and storage refresh, business continuity, and multi-site migration</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h3>Leadership &amp; Service Delivery</h3>
+        <ul>
+          <li>IT team coordination, onboarding, training, and development</li>
+          <li>Incident and service request management</li>
+          <li>Infrastructure projects, change coordination, and capacity planning</li>
+          <li>Vendor management, procurement, cost optimization, and stakeholder reporting</li>
+        </ul>
+      </div>
+      <div class="detail-card">
+        <h3>Automation &amp; Administration</h3>
+        <ul>
+          <li>Power Apps and Power Automate development</li>
+          <li>SharePoint Online integration and workflow automation</li>
+          <li>Microsoft 365 administration and PowerShell scripting</li>
+          <li>Snipe-IT, NetBox, Uptime Kuma, and WSUS</li>
+        </ul>
+      </div>
+    </div>
+  </template>
+
+  <template id="panel-experience" data-title="Professional Experience" data-kicker="03 • Experience">
+    <article class="timeline-item">
+      <h3>Division Manager – IT</h3>
+      <p class="meta">Sonovision Aetos Technical Service Pvt Ltd • Bengaluru • January 2024 – Present</p>
+      <ul>
+        <li>Manage end-to-end IT infrastructure operations, support, incident management, service requests, availability, and business continuity.</li>
+        <li>Coordinate daily team priorities and lead intern onboarding, technical training, and 30-60-90-day development planning.</li>
+        <li>Maintain Snipe-IT, NetBox, and Uptime Kuma; prepare weekly Four-Box Reports for management.</li>
+      </ul>
+      <div class="cross-link"><span><strong>Related projects:</strong> Bangalore and Pune relocations, Malaysia deployment, server modernization, Power Apps, and SharePoint automation.</span><button type="button" data-jump="projects">Open projects →</button></div>
+    </article>
+    <article class="timeline-item">
+      <h3>IT &amp; Network Admin Engineer</h3>
+      <p class="meta">Amphenol Interconnect India Pvt Ltd (Times Microwave Systems) • Bengaluru • December 2020 – January 2024</p>
+      <ul>
+        <li>Set up and managed greenfield IT infrastructure supporting more than 100 users across network, security, server, storage, and end-user services.</li>
+        <li>Deployed VMware ESXi, WSUS, NAS storage, and Poly Studio X50 conferencing solutions.</li>
+      </ul>
+      <div class="cross-link"><span><strong>Related project:</strong> Greenfield IT Infrastructure Setup.</span><button type="button" data-jump="projects">Open project →</button></div>
+    </article>
+    <article class="timeline-item">
+      <h3>Junior System Administrator</h3>
+      <p class="meta">Amphenol Omniconnect India Pvt Ltd • Chennai • November 2015 – October 2020</p>
+      <p>Installed Windows servers and LAN/WAN infrastructure; administered Fortinet and Sophos firewalls, site-to-site VPN, backup, disaster recovery, monitoring, and patch management.</p>
+    </article>
+    <article class="timeline-item">
+      <h3>Desktop Support Engineer</h3>
+      <p class="meta">Yi Networks • Chennai • July 2014 – October 2015</p>
+      <p>Provided hardware, software, operating system, account, permission, application, connectivity, and system performance support.</p>
+    </article>
+  </template>
+
+  <template id="panel-projects" data-title="Projects & Key Deliveries" data-kicker="04 • Projects">
+    <article class="project-item">
+      <span class="tag">Infrastructure</span><span class="tag">Sonovision Aetos</span>
+      <h3>Bangalore Office Relocation &amp; IT Infrastructure Migration</h3>
+      <p class="meta">June–July 2026</p>
+      <p>Coordinated connectivity, server and storage planning, ISP and vendor dependencies, building management, migration activity, and service continuity for the new office.</p>
+      <div class="cross-link"><span><strong>Experience context:</strong> Delivered as Division Manager – IT at Sonovision Aetos.</span><button type="button" data-jump="experience">View experience →</button></div>
+    </article>
+    <article class="project-item">
+      <span class="tag">International Deployment</span><span class="tag">Sonovision Aetos</span>
+      <h3>Malaysia Office IT Infrastructure Deployment</h3>
+      <p class="meta">December 2025</p>
+      <p>Led server hardware selection, rack mounting, network topology, Hyper-V, backup, site-to-site VPN, and NetBox documentation during an on-site international deployment.</p>
+    </article>
+    <article class="project-item">
+      <span class="tag">Modernization</span><span class="tag">Sonovision Aetos</span>
+      <h3>Bangalore Server &amp; Storage Infrastructure Modernization</h3>
+      <p class="meta">October 2025</p>
+      <p>Executed hardware refresh, upgrades, configuration, and modernization to improve reliability, availability, performance, and continuity.</p>
+    </article>
+    <article class="project-item">
+      <span class="tag">Relocation</span><span class="tag">Sonovision Aetos</span>
+      <h3>Pune Office Relocation &amp; IT Infrastructure Optimization</h3>
+      <p class="meta">March–September 2025</p>
+      <p>Coordinated infrastructure setup, network connectivity, service continuity, operational transition, and process improvement during a six-month assignment.</p>
+    </article>
+    <article class="project-item">
+      <span class="tag">Greenfield</span><span class="tag">Amphenol Interconnect</span>
+      <h3>Greenfield IT Infrastructure Setup</h3>
+      <p class="meta">December 2020 – January 2024</p>
+      <p>Established LAN/WAN, VPN, network security, virtualization, storage, collaboration, and end-user services for more than 100 users.</p>
+      <div class="cross-link"><span><strong>Experience context:</strong> Delivered as IT &amp; Network Admin Engineer at Amphenol Interconnect.</span><button type="button" data-jump="experience">View experience →</button></div>
+    </article>
+    <article class="project-item">
+      <span class="tag">Power Apps</span><span class="tag">Sonovision Aetos</span>
+      <h3>Production Query Tracker</h3>
+      <p>Replaced manual Excel-based query tracking with a Power Apps solution that improved process visibility and control.</p>
+    </article>
+    <article class="project-item">
+      <span class="tag">Power Apps</span><span class="tag">Sonovision Aetos</span>
+      <h3>Offer Contract Management</h3>
+      <p>Digitized contract records and reduced paper-based documentation and spreadsheet tracking.</p>
+    </article>
+    <article class="project-item">
+      <span class="tag">Power Automate</span><span class="tag">SharePoint Online</span>
+      <h3>Job Folder Creation &amp; Notifications</h3>
+      <p>Automated job-folder creation and notifications, saving approximately one person-day of manual effort per week.</p>
+      <div class="cross-link"><span><strong>Experience context:</strong> Built as part of the Sonovision Aetos automation portfolio.</span><button type="button" data-jump="experience">View experience →</button></div>
+    </article>
+  </template>
+
+  <template id="panel-education" data-title="Education & Additional Information" data-kicker="05 • Education">
+    <div class="detail-grid">
+      <div class="detail-card"><h3>Education</h3><p><strong>Diploma in Computer Technology</strong><br>K.S. Rangasamy Institute of Technology • 2014</p></div>
+      <div class="detail-card"><h3>Languages</h3><p>Tamil • English • Kannada</p></div>
+      <div class="detail-card"><h3>Mobility</h3><p>Open to relocation and travel, including international infrastructure deployment.</p></div>
+    </div>
+  </template>
+
+  <template id="panel-soft-skills" data-title="Leadership & Soft Skills" data-kicker="06 • Soft Skills">
+    <div class="detail-grid">
+      <div class="detail-card"><h3>Lead</h3><ul><li>IT team leadership and development</li><li>Strategic planning and decision-making</li><li>Team motivation and conflict resolution</li></ul></div>
+      <div class="detail-card"><h3>Deliver</h3><ul><li>Project coordination and execution</li><li>Time management and prioritization</li><li>Adaptability and change management</li></ul></div>
+      <div class="detail-card"><h3>Collaborate</h3><ul><li>Stakeholder communication</li><li>Cross-functional collaboration</li><li>Vendor negotiation and relationship management</li><li>Analytical problem-solving</li></ul></div>
+    </div>
+  </template>
+
+  <template id="panel-contact" data-title="Contact Sriram" data-kicker="07 • Contact">
+    <p class="lead">Connect about IT infrastructure leadership, service delivery, digital transformation, SharePoint, Power Apps, and enterprise automation opportunities.</p>
+    <div class="contact-panel">
+      <a class="contact-card" href="mailto:Sriram.thanigachalam@outlook.com"><span class="contact-label">Email</span>Sriram.thanigachalam@outlook.com</a>
+      <a class="contact-card" href="tel:+919597107163"><span class="contact-label">Phone</span>+91 95971 07163</a>
+      <a class="contact-card" href="https://in.linkedin.com/in/sriramthanigachalam" target="_blank" rel="noopener noreferrer"><span class="contact-label">LinkedIn</span>linkedin.com/in/sriramthanigachalam</a>
+      <a class="contact-card" href="https://sriramthaniga.github.io/knowaboutme/" target="_blank" rel="noopener noreferrer"><span class="contact-label">Portfolio</span>sriramthaniga.github.io/knowaboutme</a>
+      <div class="contact-card"><span class="contact-label">Availability</span>Open to relocation and travel</div>
+    </div>
+  </template>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const panelOrder = ["about", "expertise", "experience", "projects", "education", "soft-skills", "contact"];
+      const pageShell = document.getElementById("pageShell");
+      const modalLayer = document.getElementById("modalLayer");
+      const modalContent = document.getElementById("modalContent");
+      const modalTitle = document.getElementById("modalTitle");
+      const modalKicker = document.getElementById("modalKicker");
+      const closeModalButton = document.getElementById("closeModal");
+      const prevButton = document.getElementById("prevButton");
+      const nextButton = document.getElementById("nextButton");
+      const pageStatus = document.getElementById("pageStatus");
+      let currentIndex = 0;
+      let lastTrigger = null;
+
+      function renderPanel(panelName) {
+        const index = panelOrder.indexOf(panelName);
+        const template = document.getElementById(`panel-${panelName}`);
+        if (index < 0 || !template) return;
+
+        currentIndex = index;
+        modalTitle.textContent = template.dataset.title;
+        modalKicker.textContent = template.dataset.kicker;
+        modalContent.replaceChildren(template.content.cloneNode(true));
+        modalContent.scrollTop = 0;
+        pageStatus.textContent = `${index + 1} of ${panelOrder.length}`;
+
+        prevButton.classList.toggle("is-invisible", index === 0);
+        prevButton.setAttribute("aria-hidden", String(index === 0));
+        nextButton.classList.toggle("is-invisible", index === panelOrder.length - 1);
+        nextButton.setAttribute("aria-hidden", String(index === panelOrder.length - 1));
+
+        document.querySelectorAll("[data-open]").forEach((button) => {
+          button.setAttribute("aria-current", button.dataset.open === panelName ? "page" : "false");
+        });
+
+        modalContent.querySelectorAll("[data-jump]").forEach((button) => {
+          button.addEventListener("click", () => renderPanel(button.dataset.jump));
+        });
+      }
+
+      function openModal(panelName, trigger) {
+        lastTrigger = trigger || document.activeElement;
+        renderPanel(panelName);
+        modalLayer.hidden = false;
+        pageShell.classList.add("is-blurred");
+        pageShell.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "hidden";
+        window.requestAnimationFrame(() => closeModalButton.focus());
+      }
+
+      function closeModal() {
+        modalLayer.hidden = true;
+        pageShell.classList.remove("is-blurred");
+        pageShell.removeAttribute("aria-hidden");
+        document.body.style.overflow = "";
+        document.querySelectorAll("[data-open]").forEach((button) => button.removeAttribute("aria-current"));
+        if (lastTrigger && typeof lastTrigger.focus === "function") lastTrigger.focus();
+      }
+
+      document.querySelectorAll("[data-open]").forEach((button) => {
+        button.addEventListener("click", () => openModal(button.dataset.open, button));
+      });
+
+      closeModalButton.addEventListener("click", closeModal);
+      prevButton.addEventListener("click", () => {
+        if (currentIndex > 0) renderPanel(panelOrder[currentIndex - 1]);
+      });
+      nextButton.addEventListener("click", () => {
+        if (currentIndex < panelOrder.length - 1) renderPanel(panelOrder[currentIndex + 1]);
+      });
+
+      modalLayer.addEventListener("click", (event) => {
+        if (event.target === modalLayer) closeModal();
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (modalLayer.hidden) return;
+        if (event.key === "Escape") closeModal();
+        if (event.key === "ArrowLeft" && currentIndex > 0) renderPanel(panelOrder[currentIndex - 1]);
+        if (event.key === "ArrowRight" && currentIndex < panelOrder.length - 1) renderPanel(panelOrder[currentIndex + 1]);
+
+        if (event.key === "Tab") {
+          const focusable = [...modalLayer.querySelectorAll('button:not([disabled]):not(.is-invisible), a[href], [tabindex]:not([tabindex="-1"])')]
+            .filter((element) => !element.hasAttribute("hidden"));
+          if (!focusable.length) return;
+          const first = focusable[0];
+          const last = focusable[focusable.length - 1];
+          if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus();
+          } else if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus();
+          }
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
