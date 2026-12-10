@@ -42,12 +42,6 @@ Experienced in IT team leadership, multi-site infrastructure management, network
 
 ---
 
-## 📊 GitHub Stats
-
-![GitHub Stats](https://github-readme-stats.vercel.app/api?username=sriramthaniga&show_icons=true&theme=dark)
-
----
-
 ## 🔗 Connect With Me
 
 💼 [LinkedIn](https://in.linkedin.com/in/sriramthanigachalam)  
